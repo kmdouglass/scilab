@@ -126,7 +126,8 @@ These files must be deployed out-of-band to the target machine:
   changes.
 
 - `/etc/cifs/secrets/sb-nas1.credentials` - Login for the `sb-nas1` network
-  drive mounted at `/mnt/sb-nas1`. Must be owned by root with mode `600`:
+  drive mounted at `/mnt/sb-nas1` (read-only) and `/mnt/nixel-analyses`
+  (a single folder, writable). Must be owned by root with mode `600`:
 
   ```
   username=douglass

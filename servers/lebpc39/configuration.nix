@@ -118,6 +118,23 @@ in {
     ];
   };
 
+  # Writable mount of a single folder; the rest of the share stays read-only.
+  fileSystems."/mnt/nixel-analyses" = {
+    device = "//sb-nas1.rcp.epfl.ch/leb/Scientific_projects/quantitative_phase_microscopy_KMD/analyses/nixel";
+    fsType = "cifs";
+    options = [
+      "rw"
+      "credentials=/etc/cifs/secrets/sb-nas1.credentials"
+      "iocharset=utf8"
+      "uid=douglass"
+      "gid=users"
+      "file_mode=0644"
+      "dir_mode=0755"
+      "nofail"
+      "x-systemd.automount"
+    ];
+  };
+
   # Do NOT change this value after the initial install. It maintains
   # compatibility with application data created on older NixOS versions.
   system.stateVersion = "25.11";
