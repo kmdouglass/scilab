@@ -2,7 +2,7 @@
   description = "lebpc39 NixOS config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     # Host-specific settings that must stay out of this public repo (e.g.
     # real network addresses). Points at a private, local-only git repo;
@@ -21,6 +21,13 @@
       specialArgs = { inherit scilab-private focus-field-viewer; };
       modules = [
         ./configuration.nix
+        {
+          # Records the git commit this system was built from, shown by
+          # `nixos-version --configuration-revision`. Falls back to the
+          # dirty-tree revision (CI builds after editing flake.lock) or to
+          # unset, so it never breaks a build.
+          system.configurationRevision = self.rev or self.dirtyRev or null;
+        }
       ];
     };
   };
