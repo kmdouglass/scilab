@@ -18,10 +18,12 @@ in
   services.grafana = {
     enable = true;
 
-    # Empty, read-only plugin directory: plugins can't be installed from the
-    # UI, and Grafana doesn't try to download any at startup. The InfluxDB
-    # datasource is built in.
-    declarativePlugins = [ ];
+    # Read-only plugin directory holding only the InfluxDB datasource,
+    # pinned by nixpkgs: plugins can't be installed from the UI, and Grafana
+    # doesn't try to download any at startup. Since NixOS 26.11, setting
+    # declarativePlugins drops Grafana's bundled datasources, so the InfluxDB
+    # one must be listed here or the dashboards show "No data".
+    declarativePlugins = [ pkgs.grafanaPlugins.influxdb ];
 
     settings = {
       server = {
