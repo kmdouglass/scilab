@@ -15,6 +15,21 @@ nix run nixpkgs#nixos-rebuild -- switch --flake .#<SERVER_NAME> \
   --target-host <USER>@<SERVER_NAME> --build-host <USER>@<SERVER_NAME> --ask-sudo-password
 ```
 
+### Checking which commit is deployed
+
+Each system records the git commit of this repo it was built from. On the
+server, run:
+
+```console
+nixos-version --configuration-revision
+```
+
+It prints a commit hash, with `-dirty` appended if the build came from a
+checkout with uncommitted changes. Compare it with the head of `main` to
+check that the weekly automatic upgrade ran. Because the commit is part of
+the system, every new commit on `main` gives a new system generation, even
+one that only changes documentation. Nothing restarts or reboots for that.
+
 ### Upgrading to a new NixOS release
 
 NixOS releases come out around the end of May and November, and each one is
